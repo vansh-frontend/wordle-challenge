@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>404 - Page Not Found | word challenge</title>
+    <meta name="description" content="The page you're looking for could not be found. Return to word challenge and play again.">
+
+    <style>
+        :root {
+            --green: #6aaa64;
+            --yellow: #c9b458;
+            --gray: #787c7e;
+            --dark: #121213;
+            --border: #d3d6da;
+            --background: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            background: var(--background);
+            color: var(--dark);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+        }
+
+        .error-container {
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+        }
+
+        .tiles {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .tile {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            color: white;
+            font-size: 28px;
+            font-weight: 800;
+            animation: reveal 0.45s ease both;
+        }
+
+        .tile:nth-child(1) {
+            background: var(--green);
+            animation-delay: 0.1s;
+        }
+
+        .tile:nth-child(2) {
+            background: var(--yellow);
+            animation-delay: 0.25s;
+        }
+
+        .tile:nth-child(3) {
+            background: var(--gray);
+            animation-delay: 0.4s;
+        }
+
+        h1 {
+            font-size: clamp(64px, 15vw, 92px);
+            line-height: 1;
+            font-weight: 900;
+            margin-bottom: 16px;
+            letter-spacing: -3px;
+        }
+
+        h2 {
+            font-size: 26px;
+            margin-bottom: 14px;
+        }
+
+        p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .home-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            padding: 0 30px;
+            border-radius: 6px;
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 700;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .home-button:hover {
+            background: #538d4e;
+            transform: translateY(-2px);
+        }
+
+        .home-button:focus-visible {
+            outline: 3px solid var(--dark);
+            outline-offset: 4px;
+        }
+
+        footer {
+            padding: 20px;
+            color: #888;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @keyframes reveal {
+            from {
+                transform: rotateX(90deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: rotateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tile {
+                width: 48px;
+                height: 48px;
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            p {
+                font-size: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand" aria-label="word challenge">word challenge</div>
+    </header>
+
+    <main>
+        <section class="error-container" aria-labelledby="error-title">
+
+            <div class="tiles" aria-hidden="true">
+                <div class="tile">4</div>
+                <div class="tile">0</div>
+                <div class="tile">4</div>
+            </div>
+
+            <h1>404</h1>
+
+            <h2 id="error-title">Oops! Page not found.</h2>
+
+            <p>
+                Looks like this page doesn't exist or may have been moved.
+                Let's get you back to the game.
+            </p>
+
+            <a class="home-button" href="/">
+                Back to Word challenge
+            </a>
+
+        </section>
+    </main>
+
+    <footer>
+        &copy; <span id="year"></span> Word challenge. Keep guessing.
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>

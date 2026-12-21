@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Wordle challenge - Guess The Right Word</title>
+
+    <!-- CrazyGames SDK -->
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    >
+    <!-- <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script> -->
+     <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+   
+<div class="game-container">
+
+    <header class="game-header">
+        <button class="header-btn" id="helpBtn" aria-label="Help">?</button>
+
+        <h1 class="game-title">Wordle Challenge</h1>
+
+        <div class="header-actions">
+            <!-- <button class="header-btn" id="statsBtn" aria-label="Statistics">📊</button> -->
+            <button class="header-btn" id="restartBtn" aria-label="Restart">↻</button>
+        </div>
+    </header>
+
+    <section class="game-info">
+        <div class="attempt-counter">
+            Attempt <span id="currentAttempt">1</span> /
+            <span id="maxAttempts">6</span>
+        </div>
+
+        <button class="hint-btn" id="hintBtn" type="button">
+            💡 Hint <span id="hintCount">3</span>
+        </button>
+    </section>
+
+    <main>
+        <div
+            id="gameBoard"
+            class="game-board"
+            role="grid"
+            aria-label="Word guessing board"
+        ></div>
+    </main>
+
+    <div id="message" class="game-message" role="status" aria-live="polite"></div>
+
+    <section class="keyboard" id="keyboard" aria-label="On-screen keyboard">
+        <div class="keyboard-row">
+            <button class="key" data-key="Q">Q</button>
+            <button class="key" data-key="W">W</button>
+            <button class="key" data-key="E">E</button>
+            <button class="key" data-key="R">R</button>
+            <button class="key" data-key="T">T</button>
+            <button class="key" data-key="Y">Y</button>
+            <button class="key" data-key="U">U</button>
+            <button class="key" data-key="I">I</button>
+            <button class="key" data-key="O">O</button>
+            <button class="key" data-key="P">P</button>
+        </div>
+
+        <div class="keyboard-row">
+            <button class="key" data-key="A">A</button>
+            <button class="key" data-key="S">S</button>
+            <button class="key" data-key="D">D</button>
+            <button class="key" data-key="F">F</button>
+            <button class="key" data-key="G">G</button>
+            <button class="key" data-key="H">H</button>
+            <button class="key" data-key="J">J</button>
+            <button class="key" data-key="K">K</button>
+            <button class="key" data-key="L">L</button>
+        </div>
+
+        <div class="keyboard-row">
+            <button class="key key-wide" data-key="BACKSPACE" aria-label="Backspace">⌫</button>
+            <button class="key" data-key="Z">Z</button>
+            <button class="key" data-key="X">X</button>
+            <button class="key" data-key="C">C</button>
+            <button class="key" data-key="V">V</button>
+            <button class="key" data-key="B">B</button>
+            <button class="key" data-key="N">N</button>
+            <button class="key" data-key="M">M</button>
+            <button class="key key-wide key-enter" data-key="ENTER">ENTER</button>
+        </div>
+    </section>
+</div>
+
+<!-- Invalid word modal -->
+<div class="modal-overlay" id="invalidWordModal" role="dialog" aria-modal="true">
+    <div class="result-card">
+        <h2>Word Not Found</h2>
+        <p>This word is not present in our accepted English dictionary.</p>
+        <button class="play-again-btn" id="closeInvalidModalBtn">Try Again</button>
+    </div>
+</div>
+
+<!-- Hint modal -->
+<div class="modal-overlay" id="hintModal" role="dialog" aria-modal="true">
+    <div class="result-card">
+        <h2>Reveal a Letter?</h2>
+        <p>One hint reveals one correct letter in its position.</p>
+        <p>Hints remaining: <strong id="hintModalCount">3</strong></p>
+        <button class="play-again-btn" id="confirmHintBtn">Reveal Letter</button>
+        <button class="header-btn mt-3" id="cancelHintBtn">Cancel</button>
+    </div>
+</div>
+
+<!-- Result modal -->
+<div class="modal-overlay" id="resultModal" role="dialog" aria-modal="true">
+    <div class="result-card">
+        <h2 id="resultTitle">Game Over</h2>
+        <p id="resultDescription"></p>
+
+        <div class="answer-display">
+            Answer:
+            <strong id="answerWord"></strong>
+        </div>
+
+        <button class="play-again-btn" id="playAgainBtn">Play Again</button>
+    </div>
+</div>
+
+<!-- Help modal -->
+<div class="modal-overlay" id="helpModal" role="dialog" aria-modal="true">
+    <div class="result-card">
+        <h2>How to Play</h2>
+
+        <ul class="text-start">
+            <li>Guess the hidden five-letter English word in six attempts.</li>
+            <li>Green means correct letter and position.</li>
+            <li>Yellow means correct letter, wrong position.</li>
+            <li>Grey means the letter is absent.</li>
+            <li>You receive three hints per match.</li>
+            <li>Click a tile to edit its letter before submitting.</li>
+            <li>Invalid words do not consume attempts.</li>
+            <li>Submitted rows cannot be edited.</li>
+        </ul>
+
+        <button class="play-again-btn" id="closeHelpBtn">Got it</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
